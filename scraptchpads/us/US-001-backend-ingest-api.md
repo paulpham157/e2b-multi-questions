@@ -10,14 +10,14 @@
 - CORS hoạt động cho frontend dev.
 
 ### Tasks
-- [ ] Khai báo models Pydantic v2: `TextPayload`, `UrlPayload`, `IngestRequest` (union) trong `backend/models.py`.
-- [ ] Thêm `fetch_text(url)` dùng `httpx` (timeout, redirect) trong `backend/utils.py`.
-- [ ] Route `POST /ingest` (async): phân nhánh theo `kind`, đọc env, orchestrate chunk → embed → upsert Chroma.
-- [ ] Route `GET /health` trả `{status:"ok"}`.
-- [ ] CORS middleware cho dev (`allow_origins=["*"]`).
+- [x] Khai báo models Pydantic v2: `TextPayload`, `UrlPayload`, `IngestRequest` (union) trong `backend/models.py`.
+- [x] Thêm `fetch_text(url)` dùng `httpx` (timeout, redirect) trong `backend/utils.py`.
+- [x] Route `POST /ingest` (async): phân nhánh theo `kind`, đọc env, orchestrate chunk → embed → upsert Chroma.
+- [x] Route `GET /health` trả `{status:"ok"}`.
+- [x] CORS middleware cho dev (`allow_origins=["*"]`).
 - [ ] Giới hạn kích thước payload (FastAPI/ASGI config hoặc reverse proxy ghi chú).
 - [ ] Tài liệu JSON payload mẫu và response trong README.
 
 ### Theo dõi tiến độ
-- Tổng: 7 nhiệm vụ — Hoàn thành: 0/7
+- Tổng: 7 nhiệm vụ — Hoàn thành: 5/7
 

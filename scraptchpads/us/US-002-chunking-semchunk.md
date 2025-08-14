@@ -8,11 +8,11 @@
 - Đuôi < MIN được gộp vào chunk trước/sau hợp lý.
 
 ### Tasks
-- [ ] Cấu hình `AutoTokenizer` theo `EMBED_MODEL`.
-- [ ] Cấu hình env: `MIN_TOKENS_PER_CHUNK`, `MAX_TOKENS_PER_CHUNK`, `OVERLAP_TOKENS`, `MODEL_MAX_LEN` (CPU-friendly).
-- [ ] Hàm `semantic_chunks(text)` trả danh sách `{text, tokens}`.
+- [x] Cấu hình `AutoTokenizer` theo `EMBED_MODEL`.
+- [x] Cấu hình env: `MIN_TOKENS_PER_CHUNK`, `MAX_TOKENS_PER_CHUNK`, `OVERLAP_TOKENS`, `MODEL_MAX_LEN` (CPU-friendly).
+- [x] Hàm `semantic_chunks(text)` trả danh sách `{text, tokens}`.
 - [ ] Kiểm thử thủ công với đoạn text lớn (manual run) và log phân phối tokens.
 
 ### Theo dõi tiến độ
-- Tổng: 4 nhiệm vụ — Hoàn thành: 0/4
+- Tổng: 4 nhiệm vụ — Hoàn thành: 3/4
 

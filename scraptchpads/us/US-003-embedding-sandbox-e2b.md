@@ -8,13 +8,13 @@
 - Không yêu cầu GPU, chạy mượt trên CPU (batch nhỏ, context ≤ 2048).
 
 ### Tasks
-- [ ] Chuẩn bị `e2b.Dockerfile` (torch CPU wheel, transformers, numpy, sentencepiece, chromadb; ENV threads).
+- [x] Chuẩn bị `e2b.Dockerfile` (torch CPU wheel, transformers, numpy, sentencepiece, chromadb; ENV threads, prefetch model).
 - [ ] Build template bằng E2B CLI; lưu `E2B_TEMPLATE_ID` vào `.env`.
-- [ ] `e2b_runner.py`: mở sandbox với `template=E2B_TEMPLATE_ID` (fallback `Sandbox()` nếu thiếu).
-- [ ] Upload `chunks.jsonl` + `embed_script.py`; chạy script; tải về `embeddings.jsonl`.
-- [ ] `embed_script.py`: mean pooling + L2 normalize, batch từ env `EMBED_BATCH_SIZE`, `MODEL_MAX_LEN` từ env.
-- [ ] Thiết lập env trong sandbox: `HF_TOKEN` (nếu có), `OMP_NUM_THREADS`, `TOKENIZERS_PARALLELISM=false`.
+- [x] `e2b_runner.py`: mở sandbox với `template=E2B_TEMPLATE_ID` (fallback `Sandbox()` nếu thiếu), thêm `E2B_TIMEOUT_MS`.
+- [x] Upload `chunks.jsonl` + `embed_script.py`; chạy script; tải về `embeddings.jsonl`.
+- [x] `embed_script.py`: mean pooling + L2 normalize, batch từ env `EMBED_BATCH_SIZE`, `MODEL_MAX_LEN` từ env.
+- [x] Thiết lập env trong sandbox: `HF_TOKEN` (nếu có), `OMP_NUM_THREADS`, `TOKENIZERS_PARALLELISM=false`.
 
 ### Theo dõi tiến độ
-- Tổng: 6 nhiệm vụ — Hoàn thành: 0/6
+- Tổng: 6 nhiệm vụ — Hoàn thành: 5/6
 

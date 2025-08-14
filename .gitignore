@@ -33,3 +33,6 @@ Thumbs.db
 
 # Misc
 *.log
+
+# E2B
+e2b.toml

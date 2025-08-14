@@ -3,11 +3,19 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 
-from .models import IngestRequest, IngestResponse, TextPayload, UrlPayload
-from .chunking import semantic_chunks, OVERLAP
-from .e2b_runner import run_embedding_in_sandbox
-from .chroma_client import get_collection
-from .utils import sha256, fetch_text
+# Hỗ trợ chạy như package (backend.app) hoặc độc lập trong thư mục backend
+try:
+    from .models import IngestRequest, IngestResponse, TextPayload, UrlPayload
+    from .chunking import semantic_chunks, OVERLAP
+    from .e2b_runner import run_embedding_in_sandbox
+    from .chroma_client import get_collection
+    from .utils import sha256, fetch_text
+except ImportError:  # chạy độc lập trong thư mục backend
+    from models import IngestRequest, IngestResponse, TextPayload, UrlPayload
+    from chunking import semantic_chunks, OVERLAP
+    from e2b_runner import run_embedding_in_sandbox
+    from chroma_client import get_collection
+    from utils import sha256, fetch_text
 
 load_dotenv()
 

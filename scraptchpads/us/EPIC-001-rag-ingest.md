@@ -18,16 +18,16 @@
 - US-007: Quan sát (Observability) & Bảo mật
 
 ### Tiến độ tổng quan
-- [ ] US-001
-- [ ] US-002
-- [ ] US-003
-- [ ] US-004
-- [ ] US-005
-- [ ] US-006
-- [ ] US-007
+- [ ] US-001 (5/7)
+- [ ] US-002 (3/4)
+- [ ] US-003 (5/6)
+- [ ] US-004 (3/4)
+- [ ] US-005 (0/4)
+- [ ] US-006 (1/3)
+- [ ] US-007 (0/4)
 
 ### Tiêu chí hoàn thành EPIC
 - Ingest được text/URL → trả JSON với `doc_id/chunks/vectors/duration_ms`.
 - Chroma local có đủ vectors, không trùng khi ingest lặp.
-- Sandbox chạy CPU-only ổn định (không cài CUDA), cold start thấp nhờ Template.
+- Sandbox chạy CPU-only ổn định (không cài CUDA), cold start thấp nhờ Template (đã prefetch model trong e2b.Dockerfile).
 

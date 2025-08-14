@@ -16,7 +16,16 @@ def run_embedding_in_sandbox(records: List[Dict]) -> List[Dict]:
     model_max_len = int(os.getenv("MODEL_MAX_LEN", 2048))
 
     template_id = os.getenv("E2B_TEMPLATE_ID")
-    with Sandbox(template=template_id) if template_id else Sandbox() as sb:
+    timeout_ms = int(os.getenv("E2B_TIMEOUT_MS", "240000"))  # 4 phút
+    with (
+        Sandbox(template=template_id, timeout=timeout_ms)
+        if template_id
+        else Sandbox(timeout=timeout_ms)
+    ) as sb:
+        try:
+            sb.set_timeout(timeout_ms)
+        except Exception:
+            pass
         # Upload files
         payload = "\n".join(json.dumps(r, ensure_ascii=False) for r in records)
         sb.files.write(

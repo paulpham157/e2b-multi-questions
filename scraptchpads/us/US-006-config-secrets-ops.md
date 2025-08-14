@@ -8,10 +8,10 @@
 - Hướng dẫn tạo Template E2B và set `E2B_TEMPLATE_ID`.
 
 ### Tasks
-- [ ] Rà soát và cập nhật `.env.example`.
+- [x] Rà soát và cập nhật `.env.example`.
 - [ ] README hướng dẫn thiết lập env + E2B CLI (init/build template) + cấu hình đường dẫn tuyệt đối cho `CHROMA_DIR` khi deploy.
 - [ ] Ghi chú hạn chế tải payload lớn và cấu hình CORS.
 
 ### Theo dõi tiến độ
-- Tổng: 3 nhiệm vụ — Hoàn thành: 0/3
+- Tổng: 3 nhiệm vụ — Hoàn thành: 1/3
 
