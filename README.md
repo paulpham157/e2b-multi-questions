@@ -1,3 +1,75 @@
+# RAG Ingest (CPU-only) – Tổng quan dự án
+
+Dự án cung cấp chuỗi nạp dữ liệu đầu–cuối: Frontend (SvelteKit) → Backend FastAPI → E2B Sandbox Template để nhúng (embed) văn bản tiếng Việt bằng Hugging Face → lưu embeddings vào Chroma (cục bộ).
+
+## Tiến độ hiện tại
+- Backend API (union text/url), tách đoạn (chunking), Chroma upsert, E2B runner (Template + timeout), tệp `.env` mẫu: gần xong
+- Frontend SvelteKit: đang khởi tạo (chưa có mã hoàn chỉnh)
+- Tài liệu/triển khai: cần bổ sung hướng dẫn biến môi trường và triển khai
+
+## Cấu hình khuyến nghị (E2B CPU-only)
+- Khuyến nghị: 4 vCPU, 8 GB RAM, Template đã cài sẵn phụ thuộc và tải sẵn mô hình
+- Biến runtime: `MODEL_MAX_LEN=2048`, `EMBED_BATCH_SIZE=4`, `OMP_NUM_THREADS=2`
+- Gói E2B phù hợp: Pro (dùng Template + cấu hình CPU/RAM linh hoạt)
+
+Ước lượng chi phí (ví dụ 1 lần ingest ~ 5 phút = 300 giây, 4 vCPU + 8 GiB):
+- CPU: 4 × 0,000014 USD/s × 300 ≈ 0,0168 USD
+- RAM: 8 × 0,0000045 USD/GiB/s × 300 ≈ 0,0108 USD
+- Tổng ~ 0,0276 USD/lần ingest (chưa gồm phí cố định gói nếu có). Với 1000 lần/tháng ~ 27,6 USD + phí gói cố định (nếu áp dụng).
+
+Lưu ý: Lần đầu có thể chậm do cụm máy chủ tải ảnh template; sau đó sandbox khởi tạo rất nhanh.
+
+## Hướng dẫn phát triển
+1) Python env + deps
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r backend/requirements.txt
+```
+
+2) Tạo `.env`
+```bash
+cp backend/.env.example backend/.env
+# Điền: E2B_API_KEY, CHROMA_DIR (nên là đường dẫn tuyệt đối), tùy chọn HF_TOKEN, E2B_TEMPLATE_ID, E2B_TIMEOUT_MS
+```
+
+3) Dựng Sandbox Template (rất nên dùng)
+```bash
+cd backend
+e2b template build -n rag-ingest-cpu
+# Dùng Template ID hiển thị và đặt vào backend/.env → E2B_TEMPLATE_ID=...
+```
+
+4) Chạy backend
+```bash
+sh backend/run.sh
+# hoặc: uvicorn backend.app:app --host 0.0.0.0 --port 8000
+```
+
+5) Thử nạp dữ liệu
+```bash
+curl -X POST http://localhost:8000/ingest \
+  -H 'Content-Type: application/json' \
+  -d '{"kind":"text","doc_id":"demo","text":"Xin chào ..."}'
+
+curl -X POST http://localhost:8000/ingest \
+  -H 'Content-Type: application/json' \
+  -d '{"kind":"url","url":"https://example.com"}'
+```
+
+## Hướng dẫn triển khai (sản xuất)
+- Backend:
+  - Chạy bằng `gunicorn -k uvicorn.workers.UvicornWorker backend.app:app -b 0.0.0.0:8000 -w 2`
+  - Đặt reverse proxy (Nginx/Caddy), cấu hình giới hạn payload (vd: `client_max_body_size 10m;`)
+  - Dùng biến môi trường: `E2B_API_KEY`, `E2B_TEMPLATE_ID`, `CHROMA_DIR` (absolute, mount volume), `MODEL_MAX_LEN`, `EMBED_BATCH_SIZE`, `OMP_NUM_THREADS`, `E2B_TIMEOUT_MS`
+  - Production CORS: thu hẹp `allow_origins`
+- E2B:
+  - Dùng Template đã dựng (đã cài sẵn phụ thuộc + tải sẵn mô hình) để giảm thời gian khởi động
+  - Chạy CPU-only, không cần GPU
+- Frontend (SvelteKit):
+  - `npm run build` và deploy theo adapter (Node/Static), trỏ API về backend URL
+
+---
+
 # Giới thiệu về E2B.dev
 
 [E2B.dev](https://e2b.dev) là nền tảng hạ tầng (infra) hiện đại cho phép tạo và quản lý môi trường sandbox tính toán động, hỗ trợ cả môi trường dòng lệnh lẫn giao diện desktop đồ họa. E2B giúp các nhà phát triển dễ dàng tích hợp, mở rộng và vận hành các agent AI, code interpreter, hoặc các workflow tự động hóa phức tạp với khả năng scale linh hoạt.
